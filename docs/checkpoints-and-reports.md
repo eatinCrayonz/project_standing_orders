@@ -4,7 +4,7 @@
 
 At chat start or when picking up a handoff, read the current Foundation, plan, applicable decisions, and governing work order from the project checkout. Return to the sources at the fixed checkpoints below, even during the same chat and even when the files have stayed the same. Before continuing, check the action you are about to take against the project's purpose, current assignment, and stop point. If a different direction looks promising, the plan tells you what you can pursue and where you need Barry's decision.
 
-During manual setup the agent opens the files directly. The planned script must bring the required current text into the working agent’s context before the checkpoint can pass. A list of paths or a previous chat summary leaves the reread outstanding. The script can verify that it presented the text. Whether the agent applied it is visible in what the agent does next.
+During manual setup the agent opens the files directly. In a configured project, run the briefing command in its agent entry file to bring the current text into the working agent’s context. A list of paths or a previous chat summary leaves the reread outstanding. The script emits the text and identifies its source versions. Whether the agent applied it is visible in what the agent does next. Automated step closure is a later roadmap item.
 
 ## Fixed documentation triggers
 

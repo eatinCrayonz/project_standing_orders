@@ -31,7 +31,7 @@ function Invoke-Startup($action, $project) {
     $arguments = @('-NoProfile', '-File', $script, '-Action', $action, '-ProjectRoot', $project)
     if ($action -eq 'Initialize') { $arguments += @('-ProjectFactsJson', $facts) }
     $output = & $pwsh @arguments 2>&1 | Out-String
-    @{ Exit = $LASTEXITCODE; Output = $output.Trim() }
+    @{ Exit = $LASTEXITCODE; Output = $output.Replace("`r`n", "`n").Trim() }
 }
 
 function Assert-Check($condition, $message) {
@@ -51,8 +51,23 @@ $cases = [ordered]@{
         Assert-Check ((Get-FileHash -LiteralPath (Join-Path $project 'FOUNDATION.md')).Hash -eq $before) 'The owner Foundation changed.'
         $architecture = Get-Content -LiteralPath (Join-Path $project 'SYSTEM_ARCHITECTURE.md') -Raw
         Assert-Check ($architecture -match '(?m)^## Project flow$' -and $architecture.Contains('Aurora Catalog')) 'Missing project-specific diagram.'
+        $readiness = Invoke-Startup Readiness $project
+        Assert-Check ($readiness.Exit -eq 0 -and $readiness.Output.Contains($foundation.Trim()) -and $readiness.Output.Contains('--- DECISIONS.md ---')) 'A first-call readiness pass must deliver the current authorities.'
         $brief = Invoke-Startup Brief $project
         Assert-Check ($brief.Exit -eq 0 -and $brief.Output.Contains($foundation.Trim()) -and $brief.Output.Contains('Inspect three supplied observation records.')) 'Brief did not deliver the current Foundation and assignment text.'
+
+        $copy = Join-Path $sandbox 'other_checkout'
+        Copy-Item -LiteralPath $project -Destination $copy -Recurse
+        $copyPlan = Join-Path $copy 'CURRENT_PLAN.md'
+        $copyText = [IO.File]::ReadAllText($copyPlan).Replace('Inspect three supplied observation records.', 'Inspect the second checkout records.')
+        [IO.File]::WriteAllText($copyPlan, $copyText)
+        $entry = [IO.File]::ReadAllText((Join-Path $copy 'AGENTS.md'))
+        $command = [regex]::Match($entry, '(?m)^& .+$').Value
+        Push-Location -LiteralPath $copy
+        try {
+            $copyBrief = & ([scriptblock]::Create($command)) | Out-String
+            Assert-Check ($LASTEXITCODE -eq 0 -and $copyBrief.Contains('Inspect the second checkout records.') -and !$copyBrief.Contains('Inspect three supplied observation records.')) 'The agent entry read the original checkout instead of this copy.'
+        } finally { Pop-Location }
     }
     'missing Foundation leaves startup blocked without writing' = {
         $project = New-Fixture missing_foundation

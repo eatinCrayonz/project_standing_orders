@@ -1,0 +1,10 @@
+{
+  "starter": "START_PROJECT.md",
+  "authorities": ["AGENTS.md", "CLAUDE.md", "FOUNDATION.md", "README.md", "SYSTEM_ARCHITECTURE.md", "CURRENT_PLAN.md", "DECISIONS.md"],
+  "rules": ["docs/naming.md", "docs/checkpoints-and-reports.md", "docs/commit-and-push.md"],
+  "flowHeading": "## Project flow",
+  "flowPath": "docs/project-flow.html",
+  "workOrders": "docs/work-orders",
+  "reviewModel": "gpt-6.2-sol",
+  "reviewEffort": "high"
+}

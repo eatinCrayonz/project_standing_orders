@@ -7,7 +7,7 @@ The same project records serve two equally important purposes.
 
 ## Using this checkout
 
-During setup the agent opens the Markdown documents by hand. The planned PowerShell script will require the current text to be put back in front of the agent before a checkpoint can pass. The agent is responsible for applying what it read to its next action. [Rereading and checkpoint rules](docs/checkpoints-and-reports.md#rereading-the-project-documents)
+During initial setup the agent opens the Markdown documents by hand. In a configured checkout, `standing-orders.ps1 -Action Brief` presents the current project text and shared rules. `-Action Readiness` checks for the required startup records and an active step before product work. The agent applies what it reads to its next action. [Rereading and checkpoint rules](docs/checkpoints-and-reports.md#rereading-the-project-documents)
 
 - To pick up work, read the **current step, next authorized action, and stop point** together. They determine what can happen in this checkout. [Current plan](CURRENT_PLAN.md#authority-and-current-position)
 - For the purpose in Barry’s own words, read the Foundation. To trace a particular choice, use the decision ID and its source. [Foundation](FOUNDATION.md) · [Decision ledger](DECISIONS.md)
@@ -16,4 +16,4 @@ During setup the agent opens the Markdown documents by hand. The planned PowerSh
 
 ## Starting another project
 
-The intended setup is one copy of `START_PROJECT.md` in a new project folder and a Foundation supplied by Barry. The first build phase will exercise that setup in disposable projects. The plan also describes how an existing project can adopt the rules while preserving its history. [Startup and adoption](CURRENT_PLAN.md#starting-a-project-and-starting-work)
+Copy the [starter](START_PROJECT.md) into the new project folder and supply the owner’s Foundation. Open an agent in that folder and ask it to initialize the project from the starter. The new project’s entries use the shared PowerShell script from this checkout. Run `pwsh -NoProfile -File tests/startup.ps1` here for the focused startup checks. [Startup and adoption](CURRENT_PLAN.md#starting-a-project-and-starting-work)

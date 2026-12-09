@@ -8,4 +8,10 @@ When an authorized review is due, open a [fresh review chat](docs/checkpoints-an
 
 At step completion, a phase gate, a chat handoff, or a planned stop, apply the [commit and push rule](docs/commit-and-push.md) within the project's recorded Git authorization.
 
-At chat start, on handoff, and at the fixed checkpoints during work, [reread the project documents](docs/checkpoints-and-reports.md#rereading-the-project-documents). Check the action you are about to take against the [current plan](CURRENT_PLAN.md), its stop point, and the applicable [decisions](DECISIONS.md). During setup, open the files by hand. The shared script is planned.
+At chat start, on handoff, and at the fixed checkpoints during work, run the shared script from this checkout and read its output. Check the action you are about to take against the [current plan](CURRENT_PLAN.md), its stop point, and the applicable [decisions](DECISIONS.md).
+
+```powershell
+pwsh -NoProfile -File ./standing-orders.ps1 -Action Brief -ProjectRoot (Get-Location).ProviderPath
+```
+
+Before product edits, run the same command with `-Action Readiness`. If blocked, report the reason and continue only with authorized work to resolve it. [Rereading and checkpoint rules](docs/checkpoints-and-reports.md#rereading-the-project-documents)

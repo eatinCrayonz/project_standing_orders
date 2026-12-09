@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-The checkout contains a written workflow. The two agent entry files lead to the same plan, ledger, and operating rules. The person or agent doing the work reads those records and applies the checks. The [current plan](CURRENT_PLAN.md#authority-and-current-position) identifies the assignment and authorized Git destination. At a checked step, the agent compares the commit with the destination branch and links the verified revision in the report to Barry.
+The [starter](START_PROJECT.md) points to `standing-orders.ps1` and `standing-orders.json` in the framework checkout. The script checks the physical target, registered file names, existing authorities, and Git state at startup. It uses the owner’s Foundation and confirmed facts to create missing initial records for a new project. The two agent entries use the same script to read the actual plan, ledger, diagram, and shared rules.
 
 | Project question | Where the answer lives |
 |---|---|
@@ -13,22 +13,24 @@ The checkout contains a written workflow. The two agent entry files lead to the 
 
 ## Project flow
 
-This diagram shows the written procedure during manual setup. A missing Foundation blocks product coding. The plan can still authorize work on the documents needed to resolve that gap.
+The script owns the startup and readiness commands. The agent reads their results and checks what the current plan allows. At a documentation trigger, the agent reviews all seven authorities and the diagram again.
 
 ```mermaid
 flowchart TD
-    entry["Read the README and the applicable agent instructions"] --> scope["Check the Foundation, current plan and relevant decisions"]
-    scope -->|Work is authorized| work["Work within the named step and its stop point"]
-    scope -->|Owner input is needed| report["Give Barry a summary and proposed next steps"]
-    work -->|Decision, step completion or weakened verified claim| review["Review the seven documents and the diagram"]
-    review --> record["Update affected records and link the evidence"]
-    record -->|Step finished or owner input needed| report
-    record -->|Authorized work continues| scope
-    report -->|When the plan permits more work| scope
+    starter["Copy the starter and supply the Foundation"] --> init["Initialize the project's records"]
+    init -->|Startup block| report["Report the outcome and proposed next action"]
+    init -->|Records ready| brief["Present current records and shared rules"]
+    entry["Open Codex or Claude with its project instructions"] --> brief
+    brief --> ready{"Readiness and owner scope confirmed?"}
+    ready -->|Yes| work["Work within the named step and stop point"]
+    ready -->|Block| report
+    work -->|Documentation trigger| review["Reread records and review the diagram"]
+    review -->|Step finished or owner input needed| report
+    review -->|Authorized work continues| brief
 ```
 
 The arrows back to the Foundation and plan are deliberate. On returning from a checkpoint, the agent rereads the current documents and checks the proposed action against its assignment, even within the same chat. When a required item is blocked, the agent records who can resolve it and what evidence is needed. The work that depends on it waits. [Checkpoint rules](docs/checkpoints-and-reports.md#rereading-the-project-documents)
 
-## Planned automation
+## Enforcement and planned automation
 
-The intended `START_PROJECT.md` locates one shared `standing-orders.ps1`. That script will check readiness, step closure, and handoff records. The build plan calls for testing the first-edit guard in each supported agent and observing an actual fresh-chat review. For now, the manual record shows what the agent inspected and where it stopped. [Build order and acceptance](CURRENT_PLAN.md#build-order-and-acceptance)
+`Brief` presents the current text and identifies it by a fingerprint. Successful `Readiness` calls present the same text and can reject an earlier fingerprint if a record has changed. The generated entries resolve the current checkout and check its project key against the plan. Native write coverage is measured at the startup gate. Scripted step closure, publication, and chat orchestration are later roadmap items. [Build order and acceptance](CURRENT_PLAN.md#build-order-and-acceptance)
