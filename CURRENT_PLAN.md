@@ -13,8 +13,8 @@ This file owns the roadmap, current work, next authorized action, and stop point
 | Scope | A reusable new-project workflow, one shared script, equivalent agent entry points, a living project diagram, and a tested fresh-chat handoff. The first target is Barry’s local Github projects folder. |
 | Current phase | P0 — Establish this project |
 | Current step | P0-G — Review project setup |
-| Current result | P0-S1 closed with Barry’s [scope, publication, and pilot choices](docs/work-orders/P0-S1.md#owner-answer). P0-S2 established the bindings below. Its [work order](docs/work-orders/P0-S2.md) records the manual checks and their limits. The phase decision is pending. |
-| Next authorized action | Complete the [fresh read-only setup review](docs/handoffs/P0-G/C01.md), report the findings to Barry, and ask for his P0-G decision. |
+| Current result | P0-S1 and P0-S2 are checked. The [fresh reviewer](docs/evidence/P0-G/001-setup-review.md) recovered the pre-build stop and confirmed that the [attribution correction](docs/work-orders/P0-S2.md#source-recheck) resolved its finding. It recommends Proceed. Barry’s phase decision is pending. |
+| Next authorized action | Present the setup findings to Barry and await his P0-G decision. |
 | Git publication | Commit and push authorized work to `eatinCrayonz/project_standing_orders` on `main` after each checked named step or phase gate. Verify the destination ref and give Barry the exact commit. [Publication procedure](docs/commit-and-push.md) |
 | Stop point | Wait for Barry at P0-G before writing product tests or code. His Proceed releases P1-S1 and P1-S2 in a fresh build chat with a report after each. Stop again at P1-G with results from two disposable projects. |
 
@@ -116,7 +116,7 @@ Exercise a reminder within the same chat at one of those checkpoints. Give the a
 
 Observe the user-facing messages for a factual input request, a decision request, and three consecutive authorized step completions. Each request and each completion must reach Barry with a summary and proposed next steps. The decision request must give options, consequences, a reasoned recommendation, and what can proceed while he decides. Routine completions can proceed to the next authorized step without waiting for an acknowledgment.
 
-At P2-G also submit evidence from unrelated work, an empty review explanation, and a listed task outside current authorization. Each must block the claim or action it purports to support. A valid step with a specific, accurate reason for every unchanged document must pass its documentation review. Accepting an unsupported completion claim fails the pilot.
+**Proposed additions for P2 review.** Codex suggests four cases for Barry to consider when setting P2 acceptance. They would challenge unrelated evidence, an empty review explanation, a listed task outside current authorization, and a valid step where the review requires no document edits. The [source review](docs/evidence/P0-G/001-setup-review.md) records why their adoption remains open.
 
 For the Git part of P2-G, use a disposable remote. Exercise a verified push, local-only authorization, unrelated staged work, and a rejected or unconfirmed push followed by a retry from a clean checkout. The retry must reuse the original commit and confirm the branch at the destination. A claim about GitHub requires verification on the authorized GitHub repository.
 

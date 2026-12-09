@@ -62,14 +62,14 @@ Barry clarified who operates the D-018 handoff when he asked “i mean, can't yo
 
 ## Setup and pilot authorization
 
-Barry accepted the following choices on December 8, 2026. The [owner answer and the options it refers to](docs/work-orders/P0-S1.md#owner-answer) establish their scope.
+Barry accepted D-020 through D-022 on December 8, 2026. The [owner answer and the options it refers to](docs/work-orders/P0-S1.md#owner-answer) establish their scope. D-023 was withdrawn during source review on the same date.
 
 | ID | Decision | Reason or effect | Source |
 |---|---|---|---|
 | D-020 | Complete setup and bring the findings to Barry at P0-G. On his Proceed, run startup through P1-G, including P1-S1 and P1-S2 with a report after each and two disposable projects at the gate. | Barry sees what setup proved before releasing the first build and can compare the two starts before extending the scope. | “let's go with startup through P1-G” and “bring me the findings before we start building,” in the [scope choice](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
 | D-021 | Commit and push authorized changes in this repository to GitHub on `main` after each checked named step or phase gate and verify the destination ref. | Each completed step has a recoverable published checkpoint. A new project supplies its own Git authority. | “commit/push after each checked step,” accepting the [publication choice](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review) under D-014. |
 | D-022 | Use the registered names and D-011 model setting for the pilot. Start a fresh chat at the planned boundaries, at three completed routine steps, or at 25% or less remaining context when measurable, whichever comes first. Plan a mid-step handoff for long investigations. | The agent can hand off while it can still recover its assignment and last verified action. The three documentation triggers continue within each chat. | “use the pilot defaults,” referring to [Defaults to try](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
-| D-023 | Include the four proposed research cases in P2 acceptance. | The cases test irrelevant evidence, empty explanations, unauthorized work listed in a plan, and a valid review that requires no document edits. Their execution remains in P2. | “use the pilot defaults,” in reply to the plan-review brief that included the [later acceptance cases](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
+| D-023 | Withdrawn by Codex after the fresh review. Codex had attributed acceptance of four P2 test suggestions to Barry. | The original offer presented the chat defaults and later research cases separately. The cases remain proposals in the plan. This ID is retained for traceability. | [Owner reply in context](docs/work-orders/P0-S1.md#owner-answer) · [Original entry](https://github.com/eatinCrayonz/project_standing_orders/blob/e51eca313ce34f65a3cdc0e06ba5839f2b7b6b72/DECISIONS.md#setup-and-pilot-authorization) · [Review finding](docs/evidence/P0-G/001-setup-review.md) |
 
 ## Project setup
 
