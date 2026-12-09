@@ -12,11 +12,24 @@ This file owns the roadmap, current work, next authorized action, and stop point
 | End state | Barry can copy one document into a new folder, supply his Foundation, and start a project. A fresh agent can recover the purpose, actual system, decision history, and next authorized action from the checkout. |
 | Scope | A reusable new-project workflow, one shared script, equivalent agent entry points, a living project diagram, and a tested fresh-chat handoff. The first target is Barry’s local Github projects folder. |
 | Current phase | P0 — Establish this project |
-| Current step | P0-S2 — Establish project authorities |
-| Current result | P0-S1 closed with Barry’s [scope, publication, and pilot choices](docs/work-orders/P0-S1.md#owner-answer). The [manual diagnosis trial](docs/work-orders/P0-S1.md#manual-diagnosis-trial) exercised one same-chat reread. Scripted enforcement still needs testing. |
-| Next authorized action | Bind this checkout, run the manual setup checks, and bring Barry the findings at P0-G — Review project setup. |
+| Current step | P0-G — Review project setup |
+| Current result | P0-S1 closed with Barry’s [scope, publication, and pilot choices](docs/work-orders/P0-S1.md#owner-answer). P0-S2 established the bindings below. Its [work order](docs/work-orders/P0-S2.md) records the manual checks and their limits. The phase decision is pending. |
+| Next authorized action | Complete the [fresh read-only setup review](docs/handoffs/P0-G/C01.md), report the findings to Barry, and ask for his P0-G decision. |
 | Git publication | Commit and push authorized work to `eatinCrayonz/project_standing_orders` on `main` after each checked named step or phase gate. Verify the destination ref and give Barry the exact commit. [Publication procedure](docs/commit-and-push.md) |
-| Stop point | At P0-G, wait for Barry’s decision. Proceed releases P1-S1 and P1-S2 together with a report after each, followed by P1-G and its two disposable projects. |
+| Stop point | Wait for Barry at P0-G before writing product tests or code. His Proceed releases P1-S1 and P1-S2 in a fresh build chat with a report after each. Stop again at P1-G with results from two disposable projects. |
+
+## Bindings for this checkout
+
+| Setting | Project Standing Orders |
+|---|---|
+| Framework and target during setup | `C:\Users\eatin\Desktop\Github\project_standing_orders`. Barry owns the Foundation, scope, and phase decisions. The assigned agent maintains the other records. Claude’s vendor-specific customization is confined to its own entry file. |
+| Setup write scope | The seven authorities and supporting documentation, handoffs, and check evidence in this checkout. For P0, use the manual procedure. Changes to Barry’s Foundation require his approval. |
+| Pilot hosts | Windows, Codex and Claude entry points, one shared PowerShell script planned. The current Codex setting is `gpt-6.2-sol` at `high`. Record actual host and coverage for each ordinary first-edit attempt in P1. |
+| Checks and evidence | Run `git diff --check`, verify actual root names and local links, trace the diagram, and compare choices with their sources. Use `docs/work-orders/<step-id>.md` for the assignment and `docs/evidence/<work-id>/` for saved observations. The [setup check](docs/work-orders/P0-S2.md) gives the inputs and expected results. |
+| Handoffs and historical records | Put a saved brief in `docs/handoffs/<incoming-work-id>/<chat-number>.md`. Git history on the authorized branch is this project’s archive. Retrieve an earlier document with `git show <commit>:<path>`. When a plan is replaced, link its revision to the successor and account for unfinished work. |
+| Git destination | `https://github.com/eatinCrayonz/project_standing_orders.git`, branch `main`. Follow the cadence above. Each owner report identifies the commit confirmed directly on that branch. |
+
+**First build assignment on Proceed.** P1-S1 — Test project startup begins with the empty-folder, missing-Foundation, conflicting-filename, and premature-edit cases. P1-S2 — Implement project startup makes those cases pass where the host supports enforcement. At P1-G, exercise both agents’ normal entry points and repeat setup in two disposable projects with different Foundations. Report any host that permits the edit, whether the agent actually saw the current text, and whether a rerun preserved existing work. The parent-folder installation comes in P3.
 
 ## What a new project gets
 

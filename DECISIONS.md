@@ -70,3 +70,11 @@ Barry accepted the following choices on December 8, 2026. The [owner answer and 
 | D-021 | Commit and push authorized changes in this repository to GitHub on `main` after each checked named step or phase gate and verify the destination ref. | Each completed step has a recoverable published checkpoint. A new project supplies its own Git authority. | “commit/push after each checked step,” accepting the [publication choice](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review) under D-014. |
 | D-022 | Use the registered names and D-011 model setting for the pilot. Start a fresh chat at the planned boundaries, at three completed routine steps, or at 25% or less remaining context when measurable, whichever comes first. Plan a mid-step handoff for long investigations. | The agent can hand off while it can still recover its assignment and last verified action. The three documentation triggers continue within each chat. | “use the pilot defaults,” referring to [Defaults to try](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
 | D-023 | Include the four proposed research cases in P2 acceptance. | The cases test irrelevant evidence, empty explanations, unauthorized work listed in a plan, and a valid review that requires no document edits. Their execution remains in P2. | “use the pilot defaults,” in reply to the plan-review brief that included the [later acceptance cases](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
+
+## Project setup
+
+Codex made the following project-specific choice on December 8, 2026, under Barry’s authorization to complete P0-S2. Its status is accepted for this repository.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-024 | Use published Git history as this repository’s archive for superseded project documents. Link the prior revision, successor, and disposition of unfinished work when replacing a plan. | This keeps one live roadmap and makes the earlier revision retrievable. | Barry’s [setup assignment](docs/work-orders/P0-S1.md#owner-answer) delegated the project bindings to Codex. [Archive binding](CURRENT_PLAN.md#bindings-for-this-checkout) |

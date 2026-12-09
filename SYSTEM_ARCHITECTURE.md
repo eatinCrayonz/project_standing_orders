@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-The checkout contains a written workflow. The two agent entry files lead to the same plan, ledger, and operating rules. The person or agent doing the work reads those records and applies the checks. Git records a checkpoint, and the destination branch supplies evidence that publication succeeded. The current assignment and last verified publication are in the [current plan](CURRENT_PLAN.md#authority-and-current-position).
+The checkout contains a written workflow. The two agent entry files lead to the same plan, ledger, and operating rules. The person or agent doing the work reads those records and applies the checks. The [current plan](CURRENT_PLAN.md#authority-and-current-position) identifies the assignment and authorized Git destination. At a checked step, the agent compares the commit with the destination branch and links the verified revision in the report to Barry.
 
 | Project question | Where the answer lives |
 |---|---|

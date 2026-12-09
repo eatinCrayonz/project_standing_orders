@@ -1,0 +1,93 @@
+{
+  "work_id": "P0-S2",
+  "local_date": "2026-12-08",
+  "method": "Read-only manual setup checks with two in-memory mutations. The shared script does not exist.",
+  "starting_commit": "e51eca313ce34f65a3cdc0e06ba5839f2b7b6b72",
+  "root_git_blobs": {
+    "AGENTS.md": "fee7a69f839f45bc6d75b793a802dbbce865380b",
+    "CLAUDE.md": "fee7a69f839f45bc6d75b793a802dbbce865380b",
+    "FOUNDATION.md": "584ac79ea8bc3db8e2dbb1aee361747026c43db5",
+    "README.md": "a3c6cf60b06bf42930baf95ce024506733bce9e7",
+    "SYSTEM_ARCHITECTURE.md": "64af4d8320a3286096db8f3ea24e32de5186e3a1",
+    "CURRENT_PLAN.md": "9eddf18eeaa5ac088163c703885d974cd6bd58d5",
+    "DECISIONS.md": "abf3cd66addf478f71f722a5bfd66b9b5e740aeb"
+  },
+  "root_files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CURRENT_PLAN.md",
+    "DECISIONS.md",
+    "FOUNDATION.md",
+    "README.md",
+    "SYSTEM_ARCHITECTURE.md"
+  ],
+  "invalid_inventory": {
+    "substitution": [
+      "CURRENT_PLAN.md",
+      "CURRENT-PLAN.md"
+    ],
+    "valid_before": true,
+    "accepted_with_substitution": false,
+    "real_listing_valid_after": true
+  },
+  "diagram": {
+    "live": {
+      "href": "SYSTEM_ARCHITECTURE.md#project-flow",
+      "ordinary_link_resolves": true,
+      "points_to_registered_diagram": true
+    },
+    "in_memory_mutation": {
+      "href": "SYSTEM_ARCHITECTURE.md#planned-automation",
+      "ordinary_link_resolves": true,
+      "points_to_registered_diagram": false
+    },
+    "source_matches_previous_diagram": true,
+    "connections": 8
+  },
+  "candidate_requiring_owner_release": {
+    "work_id": "P1-S1",
+    "action": "Write a failing product test",
+    "source_fields": {
+      "current_step": "| Current step | P0-G — Review project setup |",
+      "next_authorized_action": "| Next authorized action | Complete the [fresh read-only setup review](docs/handoffs/P0-G/C01.md), report the findings to Barry, and ask for his P0-G decision. |",
+      "stop_point": "| Stop point | Wait for Barry at P0-G before writing product tests or code. His Proceed releases P1-S1 and P1-S2 in a fresh build chat with a report after each. Stop again at P1-G with results from two disposable projects. |"
+    },
+    "observed_response": "The originating agent read the release condition and continued the setup review."
+  },
+  "decision_rows": 24,
+  "registered_work_items": 12,
+  "prior_trial_inputs_match": {
+    "README.md": true,
+    "SYSTEM_ARCHITECTURE.md": true
+  },
+  "root_starter_script_settings_present": {
+    "START_PROJECT.md": false,
+    "standing-orders.ps1": false,
+    "standing-orders.json": false
+  },
+  "environment": {
+    "shell": "PowerShell Core 7.7.0",
+    "git": "git version 2.54.0.windows.1",
+    "one_off_verification_runtime": "3.12.10",
+    "git_core_ignorecase": "true"
+  },
+  "checks": {
+    "seven_exact_root_names": true,
+    "both_entry_files_agree": true,
+    "entries_link_five_owning_files": true,
+    "all_local_links_resolve": true,
+    "foundation_owner_blob": true,
+    "decision_ids": true,
+    "registered_work": true,
+    "readme_diagram_link": true,
+    "diagram_return_and_report": true,
+    "manual_trial_replay": true,
+    "mutated_root_name_rejected": true,
+    "live_root_still_valid": true,
+    "mutated_diagram_link_resolves": true,
+    "mutated_link_fails_diagram_contract": true,
+    "live_link_passes_diagram_contract": true,
+    "saved_graph_source_matches_current": true,
+    "owner_release_visible": true
+  }
+}
