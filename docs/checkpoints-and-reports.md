@@ -2,9 +2,15 @@
 
 ## Rereading the project documents
 
-At chat start or when picking up a handoff, read the current Foundation, plan, applicable decisions, and governing work order from the project checkout. Return to the sources at the fixed checkpoints below, even during the same chat and even when the files have stayed the same. Before continuing, check the action you are about to take against the project's purpose, current assignment, and stop point. If a different direction looks promising, the plan tells you what you can pursue and where you need Barry's decision.
+At chat start, on handoff, and after context compaction, read the current Foundation, plan, applicable decisions, and governing work order from the project checkout. Check the branch, current commit, and unfinished changes against the plan. Return to the sources at the fixed checkpoints below, even during the same chat and even when the files have stayed the same. Before continuing, check the next action against the project's purpose, current assignment, and stop point.
 
 During manual setup the agent opens the files directly. In a configured project, run the briefing command in its agent entry file to bring the current text into the working agent’s context. A list of paths or a previous chat summary leaves the reread outstanding. The script emits the text and identifies its source versions. Whether the agent applied it is visible in what the agent does next. Automated step closure is a later roadmap item.
+
+## Moving the working window
+
+Keep one working chat at a time for the project. Use it for a coherent group of authorized steps or a bounded part of a long investigation. Aim for **at most one context compaction per chat**. Hand off earlier at a natural stopping point or a boundary in the plan. After the first observed compaction, reread the records and choose a safe handoff point before a second is likely. If a second occurs, record the reason for the exception if known and transfer at the next safe point. Where the host gives no reliable context reading, use the planned boundaries.
+
+Before transfer, bring `CURRENT_PLAN.md` up to date. The plan and its linked evidence and handoff brief must let a fresh agent recover what was checked, what is still open, any local-only changes, any decision Barry owes, the next authorized action, and where to stop. The incoming chat takes over the whole assignment, including the conversation with Barry. The outgoing chat's work ends at transfer. Barry can continue in the successor even if the earlier conversation is unavailable.
 
 ## Fixed documentation triggers
 
@@ -20,11 +26,11 @@ For example, if a check recorded as a live integration test used a local fixture
 
 ## Fresh review chats
 
-When a review comes due under Barry’s authorized plan, the originating agent runs the handoff. In Codex, it opens a fresh Codex chat in the same project and checkout, sets the registered title and configured model and reasoning effort, and starts the read-only review in its first message. The same in-house rule applies in Claude. Barry handles any consultation with another service.
+When a fresh review is the next authorized assignment, make the reviewer the next working chat. The outgoing agent prepares the assignment and evidence and hands it over in the same tool and checkout using the registered title, model, and reasoning effort. The reviewer assesses the work independently and leaves the product under review untouched. Barry handles any outside consultation.
 
 Give the reviewer Barry’s original instructions, the relevant Foundation constraints and authorized scope, the actual changes including uncommitted work, and the raw check results. Have the reviewer form its assessment from this evidence before showing it the author’s conclusions.
 
-The originating agent waits for the reviewer, reads its findings, and reports the high-level summary and proposed next steps to Barry in the original chat. Point Barry to the full review and surface any disagreement, missing proof, scope issue, or decision he needs to make. A queued or interrupted review stays pending. Reconcile the existing chat before retrying. If a host limitation requires Barry to take a manual step, explain the specific blocker and supply what he needs. Barry decides the gate outcome.
+The review assignment includes recording the findings with the evidence, updating the live plan, and giving Barry the high-level summary and proposed next steps in the current working chat. Surface any disagreement, missing proof, scope issue, or decision he needs to make. Barry decides the gate outcome. If the handoff is queued or interrupted, keep its reservation and status with the handoff brief. Check that record before retrying so the same review is resumed once. If a host limitation requires Barry to act, explain the specific blocker and supply what he needs.
 
 ## Owner reports
 

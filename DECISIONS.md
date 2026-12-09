@@ -50,7 +50,7 @@ In the same review Barry reaffirmed the scope of D-001 and D-002. The standalone
 |---|---|---|---|
 | D-018 | Keep script-driven reviews in the coding tool that did the work. Barry handles any consultation with another service himself. | A fresh chat can examine the same checkout with a separate review assignment. Barry controls when project material is shared outside that tool. | Barry’s reply about the reviewer, “for this script, lets keep it all 'in house'. if i want to copy/paste to a different thing, i can” and “how about just starting a new thread?” |
 
-Barry clarified who operates the D-018 handoff when he asked “i mean, can't you have codex do this itself?” Codex opens the authorized review chat, gives it the assignment, and returns its findings to Barry in the original chat.
+Barry clarified who operates the D-018 handoff when he asked “i mean, can't you have codex do this itself?” Codex initially took this to mean returning findings to the original chat. D-026 supersedes that interpretation and keeps the review in-house.
 
 ## Agent reminders
 
@@ -86,3 +86,20 @@ Barry made the following phase decision on December 9, 2026. Its status is accep
 | ID | Decision | Reason or effect | Source |
 |---|---|---|---|
 | D-025 | Proceed at P0-G and release the startup build through P1-G under D-020. | A fresh chat may now write the failing startup cases and implement the starter, with a checked publication and report after each step. Barry reviews the two disposable projects at P1-G. | In the coordinating chat, Barry replied “Proceed.” to the offer to record his approval and open the fresh startup build chat. [Gate record](docs/evidence/P0-G/001-setup-review.md#owner-decision) |
+
+## Working windows
+
+Barry clarified the workflow on December 9, 2026, while P1-G was open. Both decisions are accepted.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-026 | Use one working chat at a time. Transfer the whole assignment, including any pending owner decision, to its successor. The live plan and linked project records govern every chat. | Barry can pick up the work in the successor even if the earlier conversation is unavailable. This replaces the original-chat reporting convention under D-018. | Barry said “there shouldn't be a single thread in charge b/c the plan is written and constnantly updated” and then clarified that “the whole 'working window' is shifted to the next thread”. |
+| D-027 | Size each working window for a coherent stretch of work with at most one context compaction as the goal. Exceptions are allowed. | This clarifies the purpose of the D-022 pilot boundaries. A window can finish before its first compaction. | Barry’s clarification about how much work belongs in a chat, “at max, only one compaction occurs (exceptions can occur, but 1 is the goal)”. |
+
+## Startup review revision
+
+Barry made the following decision on December 9, 2026. Its status is accepted.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-028 | Revise P1. Repair the three startup readiness checks and test whether Codex can block the first product edit before setup and allow it after setup. | The reviewer reproduced three false passes and an ordinary edit succeeded before initialization. Barry authorized a bounded experiment. Adoption of a particular host control remains open. | Barry’s gate reply, “k. revise the three checks and test the block in Codex.” [Review and original evidence](docs/evidence/P1-G/003-startup-review.md) |

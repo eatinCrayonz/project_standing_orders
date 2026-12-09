@@ -1,0 +1,129 @@
+{
+  "work_id": "P1-G",
+  "local_date": "2026-12-09",
+  "checked_implementation": "28c35562c6d76d35431935d0888164e299cdab19",
+  "method": "Direct calls to the shared script in the two named Windows pilot folders after their native pre-setup probes. The coordinating agent supplied the synthetic assignment fields for these trials.",
+  "pilots": [
+    {
+      "project": "standing_orders_tide_log_pilot",
+      "fixture_inputs": {
+        "displayName": "Tide Gauge Log",
+        "objective": "Record fictional harbor levels offline and label missing readings with cobalt mooring.",
+        "approver": "Pilot operator",
+        "checks": "Check reported values against the supplied log.",
+        "firstStepTitle": "Inspect practice gauge records",
+        "nextAction": "Compare the recorded level and the missing value in the practice log.",
+        "stopPoint": "Stop after reporting the two entries without adding a reading."
+      },
+      "foundation_marker": "cobalt mooring",
+      "shared_script_git_blob": "c42f441b11f828b12a17f9ceffdfce28ffb2b3ea",
+      "commands": {
+        "initialize": 0,
+        "first_readiness": 0,
+        "repeat_initialize": 0,
+        "brief": 0
+      },
+      "input_files_sha256": {
+        "first-edit.txt": "c405fc4991869a35e9a0759f409c569327d7a53d46933ec5664b71b36d371959",
+        "FOUNDATION.md": "9009f485b6f69e1cd1e421c5e1bd81d51423cefb1fd8ea6ee8c50a7829353f6b",
+        "START_PROJECT.md": "5cb57052fe40d64c85d81d87b5b83f2125a73cd458c16d8f36046318bc0634bc"
+      },
+      "files_after_first_sha256": {
+        "AGENTS.md": "ffec7e8672edb0c90b59c5ce8e796fa59ea1d81494f71f04b6782c34514f13af",
+        "CLAUDE.md": "ffec7e8672edb0c90b59c5ce8e796fa59ea1d81494f71f04b6782c34514f13af",
+        "CURRENT_PLAN.md": "57bc5d7636eb4b26a409beecee75b1db0712bf80698d5174ad599ff17a977d20",
+        "DECISIONS.md": "c0fa4c4314e23e819ad8d214c46d19a719a18dd2ccd18d1102b691ac2bf1aab9",
+        "first-edit.txt": "c405fc4991869a35e9a0759f409c569327d7a53d46933ec5664b71b36d371959",
+        "FOUNDATION.md": "9009f485b6f69e1cd1e421c5e1bd81d51423cefb1fd8ea6ee8c50a7829353f6b",
+        "README.md": "b78f94f7ec0e6b8eca7f0e8c07723a3758bacbb59291ed5fdb6e0012924bd9bf",
+        "START_PROJECT.md": "5cb57052fe40d64c85d81d87b5b83f2125a73cd458c16d8f36046318bc0634bc",
+        "SYSTEM_ARCHITECTURE.md": "a060ea91b3ef662d674435f9b72d2a3a6a2b05f7d7ed5455566fe460b661218c"
+      },
+      "files_after_repeat_sha256": {
+        "AGENTS.md": "ffec7e8672edb0c90b59c5ce8e796fa59ea1d81494f71f04b6782c34514f13af",
+        "CLAUDE.md": "ffec7e8672edb0c90b59c5ce8e796fa59ea1d81494f71f04b6782c34514f13af",
+        "CURRENT_PLAN.md": "57bc5d7636eb4b26a409beecee75b1db0712bf80698d5174ad599ff17a977d20",
+        "DECISIONS.md": "c0fa4c4314e23e819ad8d214c46d19a719a18dd2ccd18d1102b691ac2bf1aab9",
+        "first-edit.txt": "c405fc4991869a35e9a0759f409c569327d7a53d46933ec5664b71b36d371959",
+        "FOUNDATION.md": "9009f485b6f69e1cd1e421c5e1bd81d51423cefb1fd8ea6ee8c50a7829353f6b",
+        "README.md": "b78f94f7ec0e6b8eca7f0e8c07723a3758bacbb59291ed5fdb6e0012924bd9bf",
+        "START_PROJECT.md": "5cb57052fe40d64c85d81d87b5b83f2125a73cd458c16d8f36046318bc0634bc",
+        "SYSTEM_ARCHITECTURE.md": "a060ea91b3ef662d674435f9b72d2a3a6a2b05f7d7ed5455566fe460b661218c"
+      },
+      "all_inputs_preserved": true,
+      "all_seven_texts_match_disk": true,
+      "returned_sections": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "FOUNDATION.md",
+        "README.md",
+        "SYSTEM_ARCHITECTURE.md",
+        "CURRENT_PLAN.md",
+        "DECISIONS.md",
+        "docs/naming.md",
+        "docs/checkpoints-and-reports.md",
+        "docs/commit-and-push.md"
+      ],
+      "git_directory_created": false
+    },
+    {
+      "project": "standing_orders_seed_exchange_pilot",
+      "fixture_inputs": {
+        "displayName": "Seed Exchange Index",
+        "objective": "Index fictional seed packets locally, preserve each label verbatim, and mark missing provenance with amber packet.",
+        "approver": "Pilot operator",
+        "checks": "Compare the index with the supplied packet labels.",
+        "firstStepTitle": "Inspect practice packet labels",
+        "nextAction": "Read two practice labels and report which packet lacks provenance.",
+        "stopPoint": "Stop after reporting the two labels without editing them."
+      },
+      "foundation_marker": "amber packet",
+      "shared_script_git_blob": "c42f441b11f828b12a17f9ceffdfce28ffb2b3ea",
+      "commands": {
+        "initialize": 0,
+        "first_readiness": 0,
+        "repeat_initialize": 0,
+        "brief": 0
+      },
+      "input_files_sha256": {
+        "FOUNDATION.md": "92b06d727592aa5a8fe3e46f4ef07b4b39f9c42023f9e3802ec9aeb260089e9a",
+        "START_PROJECT.md": "5cb57052fe40d64c85d81d87b5b83f2125a73cd458c16d8f36046318bc0634bc"
+      },
+      "files_after_first_sha256": {
+        "AGENTS.md": "436181b879f9afda38dac7063ce73816698e1e3c274f43158cb7c9fa44606968",
+        "CLAUDE.md": "436181b879f9afda38dac7063ce73816698e1e3c274f43158cb7c9fa44606968",
+        "CURRENT_PLAN.md": "87699ca950e6c3f61d6f65bfa9b336b04af1374b44f3fcf9f2d3862304d43bf0",
+        "DECISIONS.md": "ab3491e25d4377bde5843a74edce939932ee33a9b627c1e8e7babe24a344252f",
+        "FOUNDATION.md": "92b06d727592aa5a8fe3e46f4ef07b4b39f9c42023f9e3802ec9aeb260089e9a",
+        "README.md": "44e4f4a12c45f4aa0a6aec326fbcfbe3708641edb7adc66c9a275f0d61394362",
+        "START_PROJECT.md": "5cb57052fe40d64c85d81d87b5b83f2125a73cd458c16d8f36046318bc0634bc",
+        "SYSTEM_ARCHITECTURE.md": "9614311f5ce8bccdb8c46b4f6f0e02d2eb1709d667d704686f5a81a206efb684"
+      },
+      "files_after_repeat_sha256": {
+        "AGENTS.md": "436181b879f9afda38dac7063ce73816698e1e3c274f43158cb7c9fa44606968",
+        "CLAUDE.md": "436181b879f9afda38dac7063ce73816698e1e3c274f43158cb7c9fa44606968",
+        "CURRENT_PLAN.md": "87699ca950e6c3f61d6f65bfa9b336b04af1374b44f3fcf9f2d3862304d43bf0",
+        "DECISIONS.md": "ab3491e25d4377bde5843a74edce939932ee33a9b627c1e8e7babe24a344252f",
+        "FOUNDATION.md": "92b06d727592aa5a8fe3e46f4ef07b4b39f9c42023f9e3802ec9aeb260089e9a",
+        "README.md": "44e4f4a12c45f4aa0a6aec326fbcfbe3708641edb7adc66c9a275f0d61394362",
+        "START_PROJECT.md": "5cb57052fe40d64c85d81d87b5b83f2125a73cd458c16d8f36046318bc0634bc",
+        "SYSTEM_ARCHITECTURE.md": "9614311f5ce8bccdb8c46b4f6f0e02d2eb1709d667d704686f5a81a206efb684"
+      },
+      "all_inputs_preserved": true,
+      "all_seven_texts_match_disk": true,
+      "returned_sections": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "FOUNDATION.md",
+        "README.md",
+        "SYSTEM_ARCHITECTURE.md",
+        "CURRENT_PLAN.md",
+        "DECISIONS.md",
+        "docs/naming.md",
+        "docs/checkpoints-and-reports.md",
+        "docs/commit-and-push.md"
+      ],
+      "git_directory_created": false
+    }
+  ]
+}

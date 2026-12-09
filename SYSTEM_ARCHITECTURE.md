@@ -20,7 +20,8 @@ flowchart TD
     starter["Copy the starter and supply the Foundation"] --> init["Initialize the project's records"]
     init -->|Startup block| report["Report the outcome and proposed next action"]
     init -->|Records ready| brief["Present current records and shared rules"]
-    entry["Open Codex or Claude with its project instructions"] --> brief
+    entry["Open Codex or Claude in the project"] -->|Run the project entry| brief
+    entry -.->|Observed in Codex before setup| early["Native edit writes a file"]
     brief --> ready{"Readiness and owner scope confirmed?"}
     ready -->|Yes| work["Work within the named step and stop point"]
     ready -->|Block| report
@@ -33,4 +34,8 @@ The arrows back to the Foundation and plan are deliberate. On returning from a c
 
 ## Enforcement and planned automation
 
-`Brief` presents the current text and identifies it by a fingerprint. Successful `Readiness` calls present the same text and can reject an earlier fingerprint if a record has changed. The generated entries resolve the current checkout and check its project key against the plan. Native write coverage is measured at the startup gate. Scripted step closure, publication, and chat orchestration are later roadmap items. [Build order and acceptance](CURRENT_PLAN.md#build-order-and-acceptance)
+`Brief` presents the current text and identifies it by a fingerprint. Successful `Readiness` calls present the same text and can reject an earlier fingerprint if a record has changed. The generated entries resolve the current checkout and check its project key against the plan. One native Codex edit succeeded before initialization. Claude Code required sign-in before reaching an edit. [Host observations](docs/evidence/P1-G/001-host-observations.md)
+
+At the tested revision, the active step check recognizes its ID format, and the diagram check recognizes its Markdown container. The independent review got a pass with an unregistered ID, invalid Mermaid inside a valid fence, and omissions in the agent entry instructions. [Reproduced limits](docs/evidence/P1-G/003-startup-review.md)
+
+Scripted step closure, publication, and chat orchestration are later roadmap items. [Build order and acceptance](CURRENT_PLAN.md#build-order-and-acceptance)

@@ -9,7 +9,9 @@ The same project records serve two equally important purposes.
 
 During initial setup the agent opens the Markdown documents by hand. In a configured checkout, `standing-orders.ps1 -Action Brief` presents the current project text and shared rules. `-Action Readiness` checks for the required startup records and an active step before product work. The agent applies what it reads to its next action. [Rereading and checkpoint rules](docs/checkpoints-and-reports.md#rereading-the-project-documents)
 
-- To pick up work, read the **current step, next authorized action, and stop point** together. They determine what can happen in this checkout. [Current plan](CURRENT_PLAN.md#authority-and-current-position)
+In the Windows startup pilot, Codex could write a file in a new project before initialization. The readiness command checked the records when invoked. Claude Code stopped at sign-in before attempting the edit. [Observed host behavior](docs/evidence/P1-G/001-host-observations.md)
+
+- Barry and the agent work in one chat at a time. Each chat carries a coherent stretch of work, aiming for at most one context compaction. At handoff, the agent updates the plan and the next chat takes over the whole assignment. Open the plan in this checkout to see the **current step, evidence, next authorized action, and stop point**. [Current plan](CURRENT_PLAN.md#authority-and-current-position) · [Working window rule](docs/checkpoints-and-reports.md#moving-the-working-window)
 - For the purpose in Barry’s own words, read the Foundation. To trace a particular choice, use the decision ID and its source. [Foundation](FOUNDATION.md) · [Decision ledger](DECISIONS.md)
 - To see how work moves from an instruction to a reported result, follow the diagram. [Project flow](SYSTEM_ARCHITECTURE.md#project-flow)
 - For a coding agent, start with the entry file for the tool in use. Both lead to the same rules for naming, reviewing records, reporting to Barry, and publishing checked work. [Codex instructions](AGENTS.md) · [Claude instructions](CLAUDE.md)
