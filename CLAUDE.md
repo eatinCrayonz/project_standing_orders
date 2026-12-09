@@ -8,4 +8,4 @@ When an authorized review is due, open a [fresh review chat](docs/checkpoints-an
 
 At step completion, a phase gate, a chat handoff, or a planned stop, apply the [commit and push rule](docs/commit-and-push.md) within the project's recorded Git authorization.
 
-Read the [current plan](CURRENT_PLAN.md) for the authorized work and stop point, and the [decision ledger](DECISIONS.md) for settled choices. During this repository’s initial setup, apply the written checks directly. The shared script is planned.
+At chat start, on handoff, and at the fixed checkpoints during work, [reread the project documents](docs/checkpoints-and-reports.md#rereading-the-project-documents). Check the action you are about to take against the [current plan](CURRENT_PLAN.md), its stop point, and the applicable [decisions](DECISIONS.md). During setup, open the files by hand. The shared script is planned.

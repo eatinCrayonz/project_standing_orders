@@ -1,5 +1,11 @@
 # Documentation checkpoints and owner reports
 
+## Rereading the project documents
+
+At chat start or when picking up a handoff, read the current Foundation, plan, applicable decisions, and governing work order from the project checkout. Return to the sources at the fixed checkpoints below, even during the same chat and even when the files have stayed the same. Before continuing, check the action you are about to take against the project's purpose, current assignment, and stop point. If a different direction looks promising, the plan tells you what you can pursue and where you need Barry's decision.
+
+During manual setup the agent opens the files directly. The planned script must bring the required current text into the working agent’s context before the checkpoint can pass. A list of paths or a previous chat summary leaves the reread outstanding. The script can verify that it presented the text. Whether the agent applied it is visible in what the agent does next.
+
 ## Fixed documentation triggers
 
 | When this happens | What the agent does immediately |
@@ -8,7 +14,7 @@
 | A named plan step completes | Record the result, evidence and limitations, next authorized action, and stop point in `CURRENT_PLAN.md`. Reconcile the step’s decisions against the ledger before closing the step. |
 | New evidence invalidates or materially weakens a consequential claim previously recorded as verified | Correct the claim in the document that owns it. Identify the earlier claim, the new evidence, and what can now be supported. Mark any dependent check, step, or planned action that needs rechecking before anyone relies on it again. Preserve the earlier evidence with the work. |
 
-At each trigger review all seven root documents, the living diagram, and affected supporting material. For each item record `updated` with a change reference, `reviewed — still accurate` with a specific reason, or `blocked` with the missing fact, owner, and resolution condition. One review may cover simultaneous events if it identifies each one.
+At each trigger reread all seven root documents, review the living diagram, and read affected supporting material. For each item record `updated` with a change reference, `reviewed — still accurate` with a specific reason, or `blocked` with the missing fact, owner, and resolution condition. One review may cover simultaneous events if it identifies each one.
 
 For example, if a check recorded as a live integration test used a local fixture, update the claim to “The local fixture passed. Live behavior is unverified.” Correct it as soon as that evidence is discovered, even between steps. If Barry received the earlier result and could act on it, send him the correction. A correction belongs in the decision ledger only if someone also makes or revises a decision.
 

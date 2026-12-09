@@ -1,0 +1,1 @@
+The point of this program is to provide me, the human user, with both understanding and control by “forcing” the agent to follow a predetermined set of rules that, taken together, are meant to paint as complete a picture as possible of the current state of the contained project.

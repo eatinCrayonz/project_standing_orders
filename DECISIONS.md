@@ -4,11 +4,11 @@ This ledger records choices that govern Project Standing Orders. The [decision-r
 
 ## Initial decisions
 
-**Recorded December 8, 2026.** Barry is the decision-maker for every entry in this initial group. Each has **accepted** status as a project requirement. The source column identifies his direction in the project discussion. Later decisions carry their own date, status, and authority. Operational details proposed in the plan await review.
+**Recorded December 8, 2026.** Barry is the decision-maker for every entry in this initial group. Each has **accepted** status. The wording of each entry gives the scope of his direction, and the source column identifies it in the project discussion. Later decisions carry their own date, status, and authority. Operational details proposed in the plan await review.
 
 | ID | Decision | Reason or effect | Source |
 |---|---|---|---|
-| D-001 | Give the reusable standard its own public repository. | A common home supports consistent practice and easier project starts. | Repository setup, “it can be a public repo,” followed by the request for a dedicated framework repo. |
+| D-001 | Give the reusable standard its own repository. Barry permits public visibility. | A common home supports consistent practice and easier project starts. | Repository setup, “it can be a public repo,” followed by the request for a dedicated framework repo. |
 | D-002 | Keep one starter document in the parent Github projects folder for Barry to copy into each new project. It specifies the steps before product code. | Starting a project takes one manual file copy. | Startup request, “one document that lives in the github root” and “before any code is written.” |
 | D-003 | Barry drafts the project Foundation. | The owner supplies the purpose and non-negotiables that guide subsequent work. | “i will draft foundation.md” |
 | D-004 | Give Codex and Claude thin instruction files that invoke the same scripted procedure. Claude’s vendor-specific customization is confined to `CLAUDE.md`. | Both tools follow the same obligations while allowing tool-specific invocation guidance. | Agent entry points, “run this script” and “i'll have claude edit only that doc.” |
@@ -51,3 +51,22 @@ In the same review Barry reaffirmed the scope of D-001 and D-002. The standalone
 | D-018 | Keep script-driven reviews in the coding tool that did the work. Barry handles any consultation with another service himself. | A fresh chat can examine the same checkout with a separate review assignment. Barry controls when project material is shared outside that tool. | Barry’s reply about the reviewer, “for this script, lets keep it all 'in house'. if i want to copy/paste to a different thing, i can” and “how about just starting a new thread?” |
 
 Barry clarified who operates the D-018 handoff when he asked “i mean, can't you have codex do this itself?” Codex opens the authorized review chat, gives it the assignment, and returns its findings to Barry in the original chat.
+
+## Agent reminders
+
+**Recorded December 8, 2026.** Barry accepted the requirement in D-019. It clarifies the purpose of the shared procedure in D-004 and uses the existing checkpoints in D-009 and D-015.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-019 | Treat reminding the agent of the project context and plan during work as equally important as giving Barry understanding and control. Require the agent to reread the current project documents. | Seeing the agreed purpose and limits again helps the agent catch drift before taking its next action. | Barry annotated the summary about returning to a project and deciding what happens next. He called the reminders “equally important” and specified “forcing you to re-read the various docs so that you don't forget and move off in some other direction” (annotation `08a58cf1-de6b-4758-ab61-65e6b48954a8`). |
+
+## Setup and pilot authorization
+
+Barry accepted the following choices on December 8, 2026. The [owner answer and the options it refers to](docs/work-orders/P0-S1.md#owner-answer) establish their scope.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-020 | Complete setup and bring the findings to Barry at P0-G. On his Proceed, run startup through P1-G, including P1-S1 and P1-S2 with a report after each and two disposable projects at the gate. | Barry sees what setup proved before releasing the first build and can compare the two starts before extending the scope. | “let's go with startup through P1-G” and “bring me the findings before we start building,” in the [scope choice](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
+| D-021 | Commit and push authorized changes in this repository to GitHub on `main` after each checked named step or phase gate and verify the destination ref. | Each completed step has a recoverable published checkpoint. A new project supplies its own Git authority. | “commit/push after each checked step,” accepting the [publication choice](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review) under D-014. |
+| D-022 | Use the registered names and D-011 model setting for the pilot. Start a fresh chat at the planned boundaries, at three completed routine steps, or at 25% or less remaining context when measurable, whichever comes first. Plan a mid-step handoff for long investigations. | The agent can hand off while it can still recover its assignment and last verified action. The three documentation triggers continue within each chat. | “use the pilot defaults,” referring to [Defaults to try](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
+| D-023 | Include the four proposed research cases in P2 acceptance. | The cases test irrelevant evidence, empty explanations, unauthorized work listed in a plan, and a valid review that requires no document edits. Their execution remains in P2. | “use the pilot defaults,” in reply to the plan-review brief that included the [later acceptance cases](docs/work-orders/P0-S1.md#decisions-to-finish-plan-review). |
