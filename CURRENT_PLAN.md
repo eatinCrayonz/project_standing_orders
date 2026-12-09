@@ -12,9 +12,9 @@ This file owns the roadmap, current work, next authorized action, and stop point
 | End state | Barry can copy one document into a new folder, supply his Foundation, and start a project. A fresh agent can recover the purpose, actual system, decision history, and next authorized action from the checkout. |
 | Scope | A reusable new-project workflow, one shared script, equivalent agent entry points, a living project diagram, and a tested fresh-chat handoff. The first target is Barry’s local Github projects folder. |
 | Current phase | P1 — Start one disposable project |
-| Current step | P1-S1 — Test project startup |
-| Current result | P0-G closed on December 9, 2026. After the fresh reviewer confirmed the attribution correction, Barry chose **Proceed**. [Gate decision and checked scope](docs/evidence/P0-G/001-setup-review.md#owner-decision) |
-| Next authorized action | In the [fresh build chat](docs/handoffs/P1-S1/C01.md), write and exercise the failing startup cases for P1-S1. Publish and report that checked step, then continue with P1-S2. |
+| Current step | P1-S2 — Implement project startup |
+| Current result | P1-S1 — Test project startup recorded four expected failures against the released checkout. [Red run and checkpoint review](docs/evidence/P1-S1/001-red-run.md) |
+| Next authorized action | Make the [startup cases](docs/work-orders/P1-S1.md) pass, exercise the normal startup and briefing commands, then publish and report P1-S2 before the gate trial. |
 | Git publication | Commit and push authorized work to `eatinCrayonz/project_standing_orders` on `main` after each checked named step or phase gate. Verify the destination ref and give Barry the exact commit. [Publication procedure](docs/commit-and-push.md) |
 | Stop point | At P1-G — Review project startup, report the two disposable starts, repeat-run results, actual enforcement per host, and the in-house reviewer’s findings. Barry decides what follows. |
 
