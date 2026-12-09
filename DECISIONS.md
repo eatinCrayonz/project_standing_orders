@@ -78,3 +78,11 @@ Codex made the following project-specific choice on December 8, 2026, under Barr
 | ID | Decision | Reason or effect | Source |
 |---|---|---|---|
 | D-024 | Use published Git history as this repository’s archive for superseded project documents. Link the prior revision, successor, and disposition of unfinished work when replacing a plan. | This keeps one live roadmap and makes the earlier revision retrievable. | Barry’s [setup assignment](docs/work-orders/P0-S1.md#owner-answer) delegated the project bindings to Codex. [Archive binding](CURRENT_PLAN.md#bindings-for-this-checkout) |
+
+## First build release
+
+Barry made the following phase decision on December 9, 2026. Its status is accepted.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-025 | Proceed at P0-G and release the startup build through P1-G under D-020. | A fresh chat may now write the failing startup cases and implement the starter, with a checked publication and report after each step. Barry reviews the two disposable projects at P1-G. | In the coordinating chat, Barry replied “Proceed.” to the offer to record his approval and open the fresh startup build chat. [Gate record](docs/evidence/P0-G/001-setup-review.md#owner-decision) |

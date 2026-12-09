@@ -11,12 +11,12 @@ This file owns the roadmap, current work, next authorized action, and stop point
 | Objective | Give Barry understanding and control through a verifiable project record. Keep the agent on the agreed course by requiring it to reread that record and check its next action against the current plan throughout the work. |
 | End state | Barry can copy one document into a new folder, supply his Foundation, and start a project. A fresh agent can recover the purpose, actual system, decision history, and next authorized action from the checkout. |
 | Scope | A reusable new-project workflow, one shared script, equivalent agent entry points, a living project diagram, and a tested fresh-chat handoff. The first target is Barry’s local Github projects folder. |
-| Current phase | P0 — Establish this project |
-| Current step | P0-G — Review project setup |
-| Current result | P0-S1 and P0-S2 are checked. The [fresh reviewer](docs/evidence/P0-G/001-setup-review.md) recovered the pre-build stop and confirmed that the [attribution correction](docs/work-orders/P0-S2.md#source-recheck) resolved its finding. It recommends Proceed. Barry’s phase decision is pending. |
-| Next authorized action | Present the setup findings to Barry and await his P0-G decision. |
+| Current phase | P1 — Start one disposable project |
+| Current step | P1-S1 — Test project startup |
+| Current result | P0-G closed on December 9, 2026. After the fresh reviewer confirmed the attribution correction, Barry chose **Proceed**. [Gate decision and checked scope](docs/evidence/P0-G/001-setup-review.md#owner-decision) |
+| Next authorized action | In the [fresh build chat](docs/handoffs/P1-S1/C01.md), write and exercise the failing startup cases for P1-S1. Publish and report that checked step, then continue with P1-S2. |
 | Git publication | Commit and push authorized work to `eatinCrayonz/project_standing_orders` on `main` after each checked named step or phase gate. Verify the destination ref and give Barry the exact commit. [Publication procedure](docs/commit-and-push.md) |
-| Stop point | Wait for Barry at P0-G before writing product tests or code. His Proceed releases P1-S1 and P1-S2 in a fresh build chat with a report after each. Stop again at P1-G with results from two disposable projects. |
+| Stop point | At P1-G — Review project startup, report the two disposable starts, repeat-run results, actual enforcement per host, and the in-house reviewer’s findings. Barry decides what follows. |
 
 ## Bindings for this checkout
 
@@ -29,7 +29,7 @@ This file owns the roadmap, current work, next authorized action, and stop point
 | Handoffs and historical records | Put a saved brief in `docs/handoffs/<incoming-work-id>/<chat-number>.md`. Git history on the authorized branch is this project’s archive. Retrieve an earlier document with `git show <commit>:<path>`. When a plan is replaced, link its revision to the successor and account for unfinished work. |
 | Git destination | `https://github.com/eatinCrayonz/project_standing_orders.git`, branch `main`. Follow the cadence above. Each owner report identifies the commit confirmed directly on that branch. |
 
-**First build assignment on Proceed.** P1-S1 — Test project startup begins with the empty-folder, missing-Foundation, conflicting-filename, and premature-edit cases. P1-S2 — Implement project startup makes those cases pass where the host supports enforcement. At P1-G, exercise both agents’ normal entry points and repeat setup in two disposable projects with different Foundations. Report any host that permits the edit, whether the agent actually saw the current text, and whether a rerun preserved existing work. The parent-folder installation comes in P3.
+**Authorized startup build.** P1-S1 — Test project startup begins with the empty-folder, missing-Foundation, conflicting-filename, and premature-edit cases. P1-S2 — Implement project startup makes those cases pass where the host supports enforcement. At P1-G, exercise both agents’ normal entry points and repeat setup in two disposable projects with different Foundations. Report any host that permits the edit, whether the agent actually saw the current text, and whether a rerun preserved existing work. The parent-folder installation comes in P3.
 
 ## What a new project gets
 

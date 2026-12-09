@@ -1,6 +1,6 @@
 # P0-G — Review project setup
 
-**Owner decision pending.** A fresh Codex reviewer examined [the published setup](https://github.com/eatinCrayonz/project_standing_orders/commit/30da11b32a3e0eecc4f1f9b46338b9ab730df2c3) in the project checkout on December 8, 2026. Its recommendation was Proceed after correcting one decision attribution. Barry owns the phase decision.
+**Owner decision — Proceed on December 9, 2026.** A fresh Codex reviewer examined [the published setup](https://github.com/eatinCrayonz/project_standing_orders/commit/30da11b32a3e0eecc4f1f9b46338b9ab730df2c3) in the project checkout on December 8. Its recommendation was Proceed after correcting one decision attribution.
 
 ## What the reviewer found
 
@@ -17,4 +17,10 @@ The desktop host created a separate local chat for the [registered assignment](.
 
 ## Reviewer’s recheck
 
-The same reviewer inspected the corrected checkout and original owner exchange. It confirmed that D-023 retains its history, all four P2 cases are proposals, the accepted chat defaults and publication cadence still apply, and Barry still controls the P1 release. It found no additional pre-build blocker. It also reproduced the full link counts of 115 in the original setup revision and 127 in the corrected checkout. The recommendation is **Proceed**. The phase remains open for Barry.
+The same reviewer inspected the corrected checkout and original owner exchange. It confirmed that D-023 retains its history, all four P2 cases are proposals, the accepted chat defaults and publication cadence still apply, and Barry still controls the P1 release. It found no additional pre-build blocker. It also reproduced the full link counts of 115 in the original setup revision and 127 in the corrected checkout. Its recommendation was **Proceed**.
+
+## Owner decision
+
+On December 9, Barry asked which chat coordinated the project. Codex identified “Initialize as a repository” and offered to record his approval and open a fresh chat for the startup build on Proceed. Barry answered **“Proceed.”** That closes P0-G and releases the startup work under [D-025](../../../DECISIONS.md#first-build-release). The [build assignment](../../handoffs/P1-S1/C01.md) ends at P1-G with two disposable projects and a report to Barry.
+
+At this decision and phase checkpoint, Codex updated the current plan and decision ledger. The Foundation still contains Barry’s single sentence, the README still describes both purposes and the written implementation, and both agent entry files still direct a reread at each trigger. The architecture and diagram still show the implemented manual workflow. Those five documents and the diagram were reviewed. Scripted delivery and first-edit coverage remain questions for P1.
