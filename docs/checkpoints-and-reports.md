@@ -1,0 +1,31 @@
+# Documentation checkpoints and owner reports
+
+## Fixed documentation triggers
+
+| When this happens | What the agent does immediately |
+|---|---|
+| A project decision is made or revised | Record the choice, its scope, who made it, and its source in `DECISIONS.md`. Link a revised choice to the entry it supersedes. Review the documents even if the step is still open. |
+| A named plan step completes | Record the result, evidence and limitations, next authorized action, and stop point in `CURRENT_PLAN.md`. Reconcile the step’s decisions against the ledger before closing the step. |
+| New evidence invalidates or materially weakens a consequential claim previously recorded as verified | Correct the claim in the document that owns it. Identify the earlier claim, the new evidence, and what can now be supported. Mark any dependent check, step, or planned action that needs rechecking before anyone relies on it again. Preserve the earlier evidence with the work. |
+
+At each trigger review all seven root documents, the living diagram, and affected supporting material. For each item record `updated` with a change reference, `reviewed — still accurate` with a specific reason, or `blocked` with the missing fact, owner, and resolution condition. One review may cover simultaneous events if it identifies each one.
+
+For example, if a check recorded as a live integration test used a local fixture, update the claim to “The local fixture passed. Live behavior is unverified.” Correct it as soon as that evidence is discovered, even between steps. If Barry received the earlier result and could act on it, send him the correction. A correction belongs in the decision ledger only if someone also makes or revises a decision.
+
+## Fresh review chats
+
+When a review comes due under Barry’s authorized plan, the originating agent runs the handoff. In Codex, it opens a fresh Codex chat in the same project and checkout, sets the registered title and configured model and reasoning effort, and starts the read-only review in its first message. The same in-house rule applies in Claude. Barry handles any consultation with another service.
+
+Give the reviewer Barry’s original instructions, the relevant Foundation constraints and authorized scope, the actual changes including uncommitted work, and the raw check results. Have the reviewer form its assessment from this evidence before showing it the author’s conclusions.
+
+The originating agent waits for the reviewer, reads its findings, and reports the high-level summary and proposed next steps to Barry in the original chat. Point Barry to the full review and surface any disagreement, missing proof, scope issue, or decision he needs to make. A queued or interrupted review stays pending. Reconcile the existing chat before retrying. If a host limitation requires Barry to take a manual step, explain the specific blocker and supply what he needs. Barry decides the gate outcome.
+
+## Owner reports
+
+Send Barry a short update in the conversation **every time you ask for his input and every time you finish a work step**. If you finish a step and need his input at the same time, one message covers both.
+
+- **Summary** — State the outcome or present situation, why it matters, and any uncertainty that affects the next action. Use the step’s registered ID and title when available. Link to detailed evidence when useful.
+- **Input needed** — When asking for a fact or observation, say exactly what you need. When Barry must decide, state the choice, the viable options and their consequences, and your recommendation with its reason.
+- **Proposed next steps** — Put the next concrete action first. Say what can proceed under existing authorization while Barry considers a question and what depends on his answer. When the work is finished, say that no further action is needed.
+
+Send the report at each step boundary even when Barry has authorized several routine steps together. Continue with the next already-authorized action. Pause where his input is needed to proceed.

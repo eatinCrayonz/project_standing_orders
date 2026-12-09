@@ -1,0 +1,53 @@
+# Decisions
+
+This ledger records choices that govern Project Standing Orders. The [decision-recording procedure](CURRENT_PLAN.md#how-to-record-a-decision) specifies how to admit, verify, revise, and retrieve entries. The roadmap and authorization to do work live in [CURRENT_PLAN.md](CURRENT_PLAN.md).
+
+## Initial decisions
+
+**Recorded December 8, 2026.** Barry is the decision-maker for every entry in this initial group. Each has **accepted** status as a project requirement. The source column identifies his direction in the project discussion. Later decisions carry their own date, status, and authority. Operational details proposed in the plan await review.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-001 | Give the reusable standard its own public repository. | A common home supports consistent practice and easier project starts. | Repository setup, “it can be a public repo,” followed by the request for a dedicated framework repo. |
+| D-002 | Keep one starter document in the parent Github projects folder for Barry to copy into each new project. It specifies the steps before product code. | Starting a project takes one manual file copy. | Startup request, “one document that lives in the github root” and “before any code is written.” |
+| D-003 | Barry drafts the project Foundation. | The owner supplies the purpose and non-negotiables that guide subsequent work. | “i will draft foundation.md” |
+| D-004 | Give Codex and Claude thin instruction files that invoke the same scripted procedure. Claude’s vendor-specific customization is confined to `CLAUDE.md`. | Both tools follow the same obligations while allowing tool-specific invocation guidance. | Agent entry points, “run this script” and “i'll have claude edit only that doc.” |
+| D-005 | The agent writes the README as the first overview for both humans and agents. | Both readers start from the same account of the project. | “the readme should explicitly be for both the agent and the human” |
+| D-006 | The agent maintains the implemented system architecture. | Someone taking over can trace how the actual components fit together. | “the system architecture will come from you” |
+| D-007 | Maintain a visual representation of the project as it develops. | Barry can inspect how the parts connect and follow progress. | Project visual, “a visual representation of the project as some sort of flow chart”. Earlier product-map review, “updated as product progress continues.” |
+| D-008 | Grow the plan and decision history as work happens. | Each entry has a real step or choice behind it. | Initial ownership discussion, “decisions.md is basically created as we work. current_plan is basically created as we work.” |
+| D-009 | A new or revised project decision and a completed named plan step are each mandatory documentation triggers. | The record stays current even when several steps run between conversations with Barry. | Update-rule correction, “a rule default rule that we always follow,” and the planning request to include the fixed triggers. |
+| D-010 | Vary consultation with the work. Routine tasks can be grouped. Troubleshooting and creative work can involve Barry inside a step. | His judgment is available while it can still change the outcome. | Review cadence, “if it's mundane, then some default like 'after x steps' will work fine” and “i'll be much more involved.” |
+| D-011 | Start fresh chats at defined boundaries with an explicitly selected model and effort. The current Codex choice is GPT-6.2 Sol with high reasoning effort. | Control context growth and allow an intentional change of model family later. | Planning request item 1, “a specific model at certain points to prevent overloading the context” and “currently, we use 6.2 sol high.” |
+| D-012 | Use a formal procedure that captures actual decisions and keeps routine work evidence out of the ledger. | A long ledger can still omit the choices a successor needs. | Planning request item 2, a formal decision record after a prior ledger grew “huge” while “missing key points.” |
+
+## Plan review
+
+**Recorded December 8, 2026.** Barry is the decision-maker for D-013 and D-014. Both requirements have **accepted** status. Codex supplied the new filename and chat-title formats in the [shared naming instructions](docs/naming.md) and proposed the timing in the [commit and push rule](docs/commit-and-push.md).
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-013 | Include an explicit naming scheme in the agent instructions. Reuse registered names across documents, work items, and handoffs. | Changing names between sessions makes the same work hard to identify. An intentional rename must keep the old name traceable. | Barry’s plan correction, “we need to include an actually naming schema in the instructions.” |
+| D-014 | Include a rule for committing work locally and pushing it to GitHub. | Agents and the owner need to know when a checkpoint is due and which revision reached the remote. | Barry’s plan correction, “also need to include a rule about commit/push to the web.” |
+
+## Documentation and owner reports
+
+**Recorded December 8, 2026.** Barry accepted D-015 through D-017. D-015 extends the two triggers in D-009. D-016 and D-017 clarify how agents report between the consultations described in D-010. The [shared checkpoint and reporting rules](docs/checkpoints-and-reports.md) give the operating procedure.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-015 | Immediately correct the record and run the documentation review when new evidence invalidates or materially weakens a consequential claim previously recorded as verified. | The owner and later agents may rely on a finding before another decision or step completion occurs. | Barry selected “Add a third fixed documentation trigger” and replied “ok. add this.” (annotation `f71db5b8-afbe-4090-a84c-8fbe3904ece9`). |
+| D-016 | When Barry needs to decide, state the choice, viable options and consequences, the agent’s recommendation and reason, and what can proceed while he decides. | Barry gets the information needed to exercise judgment at the time of the choice. | Barry selected “Standardize what reaches you when a decision is needed.” and replied “yes. include this.” (annotation `9f792c02-cf45-4a21-acbb-2214131c4474`). |
+| D-017 | Give Barry a high-level summary and proposed next steps at every request for his input and at every step completion. | Barry can follow each outcome while routine work continues within its authorization. | Barry’s request 1 accompanying those annotations, “for each time you need my input or finish some step, you include a high level summary as well as next proposed steps.” |
+
+In the same review Barry reaffirmed the scope of D-001 and D-002. The standalone framework supplies the same process for every new project. His source was “the idea is to standardized this process so that it's the same for every new project” (annotation `31aa3bce-b5d0-403a-ba1e-b05af42965c6`).
+
+## In-house reviews
+
+**Recorded December 8, 2026.** Barry accepted the scope of D-018 and suggested a fresh chat as the review method. The [fresh review chat rule](docs/checkpoints-and-reports.md#fresh-review-chats) uses the configured model settings from D-011.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-018 | Keep script-driven reviews in the coding tool that did the work. Barry handles any consultation with another service himself. | A fresh chat can examine the same checkout with a separate review assignment. Barry controls when project material is shared outside that tool. | Barry’s reply about the reviewer, “for this script, lets keep it all 'in house'. if i want to copy/paste to a different thing, i can” and “how about just starting a new thread?” |
+
+Barry clarified who operates the D-018 handoff when he asked “i mean, can't you have codex do this itself?” Codex opens the authorized review chat, gives it the assignment, and returns its findings to Barry in the original chat.
