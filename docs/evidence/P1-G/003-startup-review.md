@@ -31,3 +31,7 @@ The README, both agent entries, the live plan, and the shared checkpoint rules w
 ## Owner decision
 
 Barry chose **Revise**. D-028 releases P1-S3 to repair the three checks and P1-S4 to test the same first edit before and after startup in Codex. The plan and ledger now record that scope. The Foundation, both entries, README, architecture and diagram continue to describe the purpose and observed implementation at this checkpoint. [Current assignment](../../../CURRENT_PLAN.md#authority-and-current-position) · [Decision](../../../DECISIONS.md#startup-review-revision)
+
+## Results returned for the next decision
+
+P1-S3 closed the three reproduced false passes. P1-S4 demonstrated a readiness-dependent decline, a successful write, and a decline after damaging an otherwise initialized project, on the tested native Codex approval path. The original reviewer assessed the earlier revision. Barry’s next decision concerns whether to bring the tested control into his normal Codex startup. [Checked validators](../P1-S3/001-readiness-checks.md) · [Observed Codex results](../P1-S4/001-codex-first-edit.md)

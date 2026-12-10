@@ -22,6 +22,9 @@ flowchart TD
     init -->|Records ready| brief["Present current records and shared rules"]
     entry["Open Codex or Claude in the project"] -->|Run the project entry| brief
     entry -.->|Observed in Codex before setup| early["Native edit writes a file"]
+    pilot["First edit in the Codex pilot"] --> approval{"Does current Readiness pass at patch approval?"}
+    approval -->|Fail| denied["Codex declines the edit"]
+    approval -->|Pass for the requested file| written["Codex applies the one approved addition"]
     brief --> ready{"Entries, registered step, diagram and owner scope checked?"}
     ready -->|Yes| work["Work within the named step and stop point"]
     ready -->|Block| report
@@ -39,3 +42,5 @@ The arrows back to the Foundation and plan are deliberate. On returning from a c
 `Initialize` and `Readiness` call a local Node validator in the framework checkout. It checks both entries’ shared briefing command and required instruction text, resolves the step ID and title against one roadmap registration, and parses the Mermaid source in the project-flow section or its linked HTML. Linked HTML is inspected with project scripts disabled. Other HTML visuals receive a structural check. The agent still reviews the rendered visual and its agreement with the actual system. These checks also run before a first initialization writes files and when setup repeats. [Revision evidence](docs/evidence/P1-S3/001-readiness-checks.md)
 
 Scripted step closure, publication, and chat orchestration are later roadmap items. [Build order and acceptance](CURRENT_PLAN.md#build-order-and-acceptance)
+
+The opt-in Codex experiment runs a client of the installed App Server. When Codex requests file-change approval, the client checks the exact proposed addition and runs the shared `Readiness` command. It can decline the request or approve that one patch. The executable used the same read-only sandbox and on-request approval policy in both conditions. Normal project entry still relies on the agent to invoke the script. [Codex edit evidence](docs/evidence/P1-S4/001-codex-first-edit.md)
