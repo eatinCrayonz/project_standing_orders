@@ -192,7 +192,7 @@ function Initialize-Project {
     $gitState = Get-GitState
     $missing = @($names | Where-Object { !$entries.ContainsKey($_) })
     if (!$missing) {
-        $null = Get-Briefing
+        $null = Get-Briefing -ValidateStartup
         Write-Output "Project authorities already present. Preserved existing files in '$root'. Git: $gitState"
         return
     }
@@ -209,6 +209,10 @@ function Initialize-Project {
             throw "Existing authority '$name' differs from the proposed startup record. Ask the owner to resolve it before creating more records."
         }
     }
+    # Validate the proposed set before creating any missing file. A rejected retry leaves the target intact.
+    $candidate = [ordered]@{ 'FOUNDATION.md' = [IO.File]::ReadAllText($entries['FOUNDATION.md'].FullName) }
+    foreach ($name in $records.Keys) { $candidate[$name] = $records[$name] }
+    $null = Get-Briefing -Docs $candidate -ValidateStartup
     foreach ($name in $missing) {
         $path = Join-Path $root $name
         $temporaryPath = Join-Path $root ('.standing-orders-' + [guid]::NewGuid() + '.tmp')
@@ -247,14 +251,16 @@ function Add-ProjectSupport($Docs, [string]$RelativePath) {
     if ([string]::IsNullOrWhiteSpace($Docs[$RelativePath])) { throw "Update the empty '$RelativePath' before continuing." }
 }
 
-function Get-Briefing {
-    $entries = Get-RootEntries $settings.authorities
-    $missing = @($settings.authorities | Where-Object { !$entries.ContainsKey($_) })
-    if ($missing) { throw "Missing authorities: $($missing -join ', '). Start with $($settings.starter)." }
-    $docs = [ordered]@{}
-    foreach ($name in $settings.authorities) {
-        $docs[$name] = [IO.File]::ReadAllText($entries[$name].FullName)
-        if ([string]::IsNullOrWhiteSpace($docs[$name])) { throw "Update the empty '$name' before continuing." }
+function Get-Briefing($Docs, [switch]$ValidateStartup) {
+    if ($null -eq $Docs) {
+        $entries = Get-RootEntries $settings.authorities
+        $missing = @($settings.authorities | Where-Object { !$entries.ContainsKey($_) })
+        if ($missing) { throw "Missing authorities: $($missing -join ', '). Start with $($settings.starter)." }
+        $Docs = [ordered]@{}
+        foreach ($name in $settings.authorities) {
+            $Docs[$name] = [IO.File]::ReadAllText($entries[$name].FullName)
+            if ([string]::IsNullOrWhiteSpace($Docs[$name])) { throw "Update the empty '$name' before continuing." }
+        }
     }
     $plan = $docs['CURRENT_PLAN.md']
     if ($ExpectedProjectKey) {
@@ -279,7 +285,22 @@ function Get-Briefing {
         Add-ProjectSupport $docs $settings.flowPath
         if (!$docs.Contains($settings.flowPath)) { throw "Missing living diagram '$($settings.flowPath)'." }
     } elseif ($flowBody -cnotmatch '(?ms)^```mermaid\s*\r?\n.+?^```') {
-        throw "Include an embedded Mermaid diagram or link to '$($settings.flowPath)' in the project flow section."
+        throw "SYSTEM_ARCHITECTURE.md needs a fenced Mermaid diagram or a link to '$($settings.flowPath)' in the project flow section."
+    }
+    if ($ValidateStartup) {
+        $node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (!$node -or !(Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules/mermaid/package.json'))) {
+            throw "Startup validation needs Node.js 22.12+ and the locked dependencies. Run 'npm ci --ignore-scripts' in '$PSScriptRoot'."
+        }
+        $keyField = Get-PlanField $plan 'Project key'
+        $payload = @{
+            root = $root; script = $PSCommandPath; key = ([string]$keyField).Trim('`')
+            entries = @{ 'AGENTS.md' = $docs['AGENTS.md']; 'CLAUDE.md' = $docs['CLAUDE.md'] }
+            plan = $plan; step = $step; architecture = $architecture; heading = $settings.flowHeading.Substring(3)
+            flowPath = $settings.flowPath; html = $docs[$settings.flowPath]
+        } | ConvertTo-Json -Compress -Depth 3
+        $diagnostic = $payload | & $node.Source (Join-Path $PSScriptRoot 'scripts/validate-startup.mjs') 2>&1 | Out-String
+        if ($LASTEXITCODE -ne 0) { throw $diagnostic.Trim() }
     }
     [pscustomobject]@{ Docs = $docs; Step = $step; Next = $next; Stop = $stop }
 }
@@ -307,8 +328,9 @@ try {
         exit 0
     }
 
-    $briefing = Get-Briefing
-    $fingerprintInput = @($root, $PSScriptRoot, (Get-FileHash -LiteralPath $PSCommandPath).Hash, $settingsText, $rules, $briefing.Docs) | ConvertTo-Json -Depth 6 -Compress
+    $briefing = Get-Briefing -ValidateStartup:($Action -eq 'Readiness')
+    $implementation = @($PSCommandPath, (Join-Path $PSScriptRoot 'scripts/validate-startup.mjs'), (Join-Path $PSScriptRoot 'package-lock.json'))
+    $fingerprintInput = @($root, $PSScriptRoot, (Get-FileHash -LiteralPath $implementation).Hash, $settingsText, $rules, $briefing.Docs) | ConvertTo-Json -Depth 6 -Compress
     $fingerprint = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($fingerprintInput)))
     if ($ExpectedFingerprint -and $ExpectedFingerprint -cne $fingerprint) { throw 'The current briefing changed. Run Brief again before relying on an earlier read.' }
     if ($Action -eq 'Readiness' -and $briefing.Step -ceq 'None') { throw 'CURRENT_PLAN.md has no authorized step. Ask the approver before product edits.' }

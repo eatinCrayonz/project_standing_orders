@@ -18,4 +18,6 @@ In the Windows startup pilot, Codex could write a file in a new project before i
 
 ## Starting another project
 
+Install the validation dependencies once in this framework checkout with Node.js 22.12 or newer and `npm ci --ignore-scripts`. PowerShell 7 uses those local packages during initialization and readiness to check the agent instructions, look up the active step and title in the roadmap, and parse the project’s Mermaid source. The target project shares this installation.
+
 Copy the [starter](START_PROJECT.md) into the new project folder and supply the owner’s Foundation. Open an agent in that folder and ask it to initialize the project from the starter. The new project’s entries use the shared PowerShell script from this checkout. Run `pwsh -NoProfile -File tests/startup.ps1` here for the focused startup checks. [Startup and adoption](CURRENT_PLAN.md#starting-a-project-and-starting-work)

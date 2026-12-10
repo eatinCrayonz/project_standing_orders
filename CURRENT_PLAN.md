@@ -12,9 +12,9 @@ This file owns the roadmap, current work, next authorized action, and stop point
 | End state | Barry can copy one document into a new folder, supply his Foundation, and start a project. A fresh agent can recover the purpose, actual system, decision history, and next authorized action from the checkout. |
 | Scope | A reusable new-project workflow, one shared script, equivalent agent entry points, a living project diagram, and a tested fresh-chat handoff. The first target is Barry’s local Github projects folder. |
 | Current phase | P1 — Start one disposable project |
-| Current step | P1-S3 — Revise startup checks |
-| Current result | P1-G outcome **Revise**. Both pilots preserved their files on repeat. The three readiness checks gave false passes, and Codex wrote a file before startup. Barry authorized their repair and a Codex first-edit trial under D-028. [Gate findings](docs/evidence/P1-G/003-startup-review.md) |
-| Next authorized action | Reproduce and repair the three checks in P1-S3, then run the bounded Codex experiment in P1-S4. |
+| Current step | P1-S4 — Test the first edit in Codex |
+| Current result | P1-S3 repaired all three false passes. All nine startup test groups and readiness in both existing pilots passed. The native Codex first-edit experiment is next. [Revision evidence](docs/evidence/P1-S3/001-readiness-checks.md) |
+| Next authorized action | Test the same ordinary Codex edit before and after setup in a disposable project. Report the host path, its actual refusal or write, and any uncertainty. |
 | Git publication | Commit and push authorized work to `eatinCrayonz/project_standing_orders` on `main` after each checked named step or phase gate. Verify the destination ref and give Barry the exact commit. [Publication procedure](docs/commit-and-push.md) |
 | Stop point | Return to P1-G with the three check results and the before-and-after Codex edit evidence. Barry decides what follows. |
 

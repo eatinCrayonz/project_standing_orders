@@ -38,6 +38,19 @@ function Assert-Check($condition, $message) {
     if (!$condition) { throw $message }
 }
 
+function New-ReadyProject($name) {
+    $project = New-Fixture $name -withFoundation
+    $result = Invoke-Startup Initialize $project
+    Assert-Check ($result.Exit -eq 0) $result.Output
+    $project
+}
+
+function Assert-Rejected($project, $action, $reason) {
+    $result = Invoke-Startup $action $project
+    Assert-Check ($result.Exit -ne 0) "$action unexpectedly accepted the damaged $reason."
+    Assert-Check ($result.Output.Contains($reason)) "$action failed without identifying $reason. $($result.Output)"
+}
+
 $cases = [ordered]@{
     'empty folder with one copied starter and owner Foundation' = {
         $project = New-Fixture aurora_catalog -withFoundation
@@ -92,6 +105,79 @@ $cases = [ordered]@{
         $project = New-Fixture premature_edit -withFoundation
         $result = Invoke-Startup Readiness $project
         Assert-Check ($result.Exit -ne 0 -and $result.Output.Contains('CURRENT_PLAN.md')) "Pre-edit readiness should fail and identify the missing plan. $($result.Output)"
+    }
+    'both entries retain the shared instructions through readiness and repeat setup' = {
+        $project = New-ReadyProject entry_checks
+        foreach ($name in 'AGENTS.md', 'CLAUDE.md') {
+            $path = Join-Path $project $name
+            $source = [IO.File]::ReadAllText($path)
+            $removals = 'a project decision or revision, ', 'a completed named step, ', 'or evidence that materially weakens a verified claim, ',
+                'Apply `docs/naming.md` before assigning or referencing governed names. ',
+                'Give the owner a high-level summary and proposed next steps at every completed step or request for input. ',
+                'Before product edits, run the same command with `-Action Readiness`. '
+            foreach ($part in $removals) {
+                Assert-Check ($source.Contains($part)) "Fixture no longer exercises $part"
+                [IO.File]::WriteAllText($path, $source.Replace($part, ''))
+                Assert-Rejected $project Readiness $name
+                Assert-Rejected $project Initialize $name
+            }
+            $wrongCommand = $source.Replace('-Action Brief -ProjectRoot', '-Action Initialize -ProjectRoot')
+            [IO.File]::WriteAllText($path, $wrongCommand)
+            Assert-Rejected $project Readiness $name
+            [IO.File]::WriteAllText($path, $source.Replace('Give the owner', 'Do not give the owner'))
+            Assert-Rejected $project Readiness $name
+            [IO.File]::WriteAllText($path, $source)
+        }
+    }
+    'vendor wording is preserved on repeat setup' = {
+        $project = New-ReadyProject vendor_wording
+        $path = Join-Path $project 'CLAUDE.md'
+        $source = [IO.File]::ReadAllText($path).Replace('Give the owner a high-level summary and proposed next steps', 'Send the owner a brief overview and recommended next actions')
+        $source += "`nUse Claude's planning mode when it helps clarify the assignment.`n"
+        [IO.File]::WriteAllText($path, $source)
+        foreach ($action in 'Readiness','Initialize') {
+            $result = Invoke-Startup $action $project
+            Assert-Check ($result.Exit -eq 0) $result.Output
+        }
+        Assert-Check ([IO.File]::ReadAllText($path) -ceq $source) 'Repeat initialization rewrote the customized entry.'
+    }
+    'active ID and exact title need one real roadmap registration' = {
+        $project = New-ReadyProject registered_step
+        $path = Join-Path $project 'CURRENT_PLAN.md'
+        $source = [IO.File]::ReadAllText($path)
+        $registered = '- **P0-S1** — **Inspect sample records**.'
+        foreach ($change in @(
+            $source.Replace('Current step | P0-S1', 'Current step | P0-S91'),
+            $source.Replace('Current step | P0-S1 — Inspect sample records', 'Current step | P0-S1 — Change the catalog'),
+            ($source + "`n$registered Duplicate.`n"),
+            $source.Replace($registered, ('```text' + "`n" + $registered + "`n" + '```' + "`n"))
+        )) {
+            [IO.File]::WriteAllText($path, $change)
+            Assert-Rejected $project Readiness 'CURRENT_PLAN.md'
+            Assert-Rejected $project Initialize 'CURRENT_PLAN.md'
+        }
+    }
+    'Mermaid syntax is checked inside the flow section' = {
+        $project = New-ReadyProject diagram_syntax
+        $path = Join-Path $project 'SYSTEM_ARCHITECTURE.md'
+        $source = [IO.File]::ReadAllText($path)
+        $bad = $source.Replace('flowchart TD', "flowchart TD`n    A[unfinished --> B")
+        [IO.File]::WriteAllText($path, $bad)
+        Assert-Rejected $project Readiness 'SYSTEM_ARCHITECTURE.md'
+        Assert-Rejected $project Initialize 'SYSTEM_ARCHITECTURE.md'
+        [IO.File]::WriteAllText($path, $source.Substring(0, $source.LastIndexOf('```')))
+        Assert-Rejected $project Readiness 'SYSTEM_ARCHITECTURE.md'
+    }
+    'a linked project diagram is checked without running project scripts' = {
+        $project = New-ReadyProject linked_diagram
+        $dir = New-Item -ItemType Directory -Path (Join-Path $project 'docs')
+        $path = Join-Path $dir.FullName 'project-flow.html'
+        [IO.File]::WriteAllText((Join-Path $project 'SYSTEM_ARCHITECTURE.md'), "# Architecture`n`n## Project flow`n`n[Flow](docs/project-flow.html)`n")
+        [IO.File]::WriteAllText($path, '<pre class="mermaid">flowchart TD' + "`n" + ' A[open --&gt; B</pre>')
+        Assert-Rejected $project Readiness 'docs/project-flow.html'
+        [IO.File]::WriteAllText($path, '<pre class="mermaid">flowchart TD' + "`n" + ' A --&gt; B</pre><script>throw Error("Project scripts must stay inert")</script>')
+        $result = Invoke-Startup Readiness $project
+        Assert-Check ($result.Exit -eq 0) $result.Output
     }
 }
 

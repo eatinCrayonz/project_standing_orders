@@ -103,3 +103,9 @@ Barry made the following decision on December 9, 2026. Its status is accepted.
 | ID | Decision | Reason or effect | Source |
 |---|---|---|---|
 | D-028 | Revise P1. Repair the three startup readiness checks and test whether Codex can block the first product edit before setup and allow it after setup. | The reviewer reproduced three false passes and an ordinary edit succeeded before initialization. Barry authorized a bounded experiment. Adoption of a particular host control remains open. | Barry’s gate reply, “k. revise the three checks and test the block in Codex.” [Review and original evidence](docs/evidence/P1-G/003-startup-review.md) |
+
+Codex selected the following implementation under D-028 on December 9, 2026.
+
+| ID | Decision | Reason or effect | Source |
+|---|---|---|---|
+| D-029 | Install the locked Markdown, HTML and Mermaid parsers once in the framework checkout. Use Mermaid’s parser for syntax and keep linked project scripts inert during validation. | Actual syntax checking is available to every target without per-project installs. The agent retains responsibility for visual and semantic review. | Delegated implementation of D-028. [Revision evidence](docs/evidence/P1-S3/001-readiness-checks.md) |

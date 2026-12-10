@@ -33,4 +33,6 @@ Paths in documentation use `/`. The fixed names reserve the spellings for their 
 
 ## Checking names
 
+Register work in the roadmap as a bullet such as `- **P0-S1** — **Inspect sample records**. Inspect three records.`, a Markdown heading containing `P0-S1 — Inspect sample records`, or an ID and Title table. Use the same ID and exact title in the current-step field. The startup check counts registrations in the rendered Markdown structure and ignores code examples.
+
 Compare actual directory entries case-sensitively, including on Windows. Check definitions and references against the plan and ledger. Reject alternate spellings such as `CURRENT-PLAN.md`, `P02-S01`, and `D-13`, duplicate or reused IDs, and a handoff that paraphrases the registered title. If a conflicting path already exists, report both spellings before writing. The startup, documentation, and handoff checks use this same table.

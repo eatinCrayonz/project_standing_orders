@@ -22,7 +22,7 @@ flowchart TD
     init -->|Records ready| brief["Present current records and shared rules"]
     entry["Open Codex or Claude in the project"] -->|Run the project entry| brief
     entry -.->|Observed in Codex before setup| early["Native edit writes a file"]
-    brief --> ready{"Readiness and owner scope confirmed?"}
+    brief --> ready{"Entries, registered step, diagram and owner scope checked?"}
     ready -->|Yes| work["Work within the named step and stop point"]
     ready -->|Block| report
     work -->|Documentation trigger| review["Reread records and review the diagram"]
@@ -36,6 +36,6 @@ The arrows back to the Foundation and plan are deliberate. On returning from a c
 
 `Brief` presents the current text and identifies it by a fingerprint. Successful `Readiness` calls present the same text and can reject an earlier fingerprint if a record has changed. The generated entries resolve the current checkout and check its project key against the plan. One native Codex edit succeeded before initialization. Claude Code required sign-in before reaching an edit. [Host observations](docs/evidence/P1-G/001-host-observations.md)
 
-At the tested revision, the active step check recognizes its ID format, and the diagram check recognizes its Markdown container. The independent review got a pass with an unregistered ID, invalid Mermaid inside a valid fence, and omissions in the agent entry instructions. [Reproduced limits](docs/evidence/P1-G/003-startup-review.md)
+`Initialize` and `Readiness` call a local Node validator in the framework checkout. It checks both entries’ shared briefing command and required instruction text, resolves the step ID and title against one roadmap registration, and parses the Mermaid source in the project-flow section or its linked HTML. Linked HTML is inspected with project scripts disabled. Other HTML visuals receive a structural check. The agent still reviews the rendered visual and its agreement with the actual system. These checks also run before a first initialization writes files and when setup repeats. [Revision evidence](docs/evidence/P1-S3/001-readiness-checks.md)
 
 Scripted step closure, publication, and chat orchestration are later roadmap items. [Build order and acceptance](CURRENT_PLAN.md#build-order-and-acceptance)

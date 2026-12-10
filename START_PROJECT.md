@@ -8,6 +8,8 @@ Work from the copied starter’s folder. Confirm its absolute path, the actual f
 
 Resolve the shared framework as the `project_standing_orders` folder beside the target. If it lives elsewhere, use the absolute framework path supplied by the owner. Read the framework’s `docs/naming.md`, `docs/checkpoints-and-reports.md`, and `docs/commit-and-push.md` before assigning names or writing records. Keep the registered root filenames. Use the owner’s project display name and the registered `snake_case` folder key.
 
+The framework checkout needs PowerShell 7, Node.js 22.12 or newer, and its locked validation dependencies. Run `npm ci --ignore-scripts` once in that framework checkout when preparing it for use.
+
 ## Create and check the records
 
 Run the following in PowerShell 7 from the new project folder. Use the facts supplied by the owner or directly grounded in the Foundation and the owner’s instructions. Supply `firstStepTitle`, `nextAction`, and `stopPoint` together when the owner has authorized that step. Otherwise leave those three keys out. Describe the available product checks and any known gaps in `checks`.
